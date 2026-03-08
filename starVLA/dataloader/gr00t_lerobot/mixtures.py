@@ -27,6 +27,10 @@ DATASET_NAMED_MIXTURES = {
         ("libero_10_no_noops_1.0.0_lerobot", 1.0, "libero_franka"),
                 # ("libero_90_no_noops_lerobot", 1.0, "libero_franka"),
     ],
+    "libero_no_noops": [
+        ("libero_10_no_noops_1.0.0_lerobot", 1.0, "libero_franka"),
+                # ("libero_90_no_noops_lerobot", 1.0, "libero_franka"),
+    ],
     "libero_goal": [
         ("libero_goal_no_noops_1.0.0_lerobot", 1.0, "libero_franka"),
     ],

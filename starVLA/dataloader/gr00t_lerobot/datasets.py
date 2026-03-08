@@ -731,6 +731,13 @@ class LeRobotSingleDataset(Dataset):
         # ---------- sync ----------
         if dist.is_initialized():
             dist.barrier()
+
+        if not is_main():
+            import time
+            for _ in range(3600):
+                if stats_path.exists():
+                    break
+                time.sleep(1)
         
         # ---------- all rank read again ----------
         if not is_main() or computed_any:
@@ -871,6 +878,14 @@ class LeRobotSingleDataset(Dataset):
             os.replace(tmp_path, steps_path)
     
             print(f"[RANK 0] Cached steps saved to {steps_path}")
+        else:
+            # non-rank0: just wait for rank0 to finish writing pkl
+            import time
+            print(f'[RANK {os.environ.get("RANK", "NA")}] Waiting for steps cache...')
+            for _ in range(3600):  # wait up to 1 hour
+                if steps_path.exists() and steps_path.stat().st_size > 1024:
+                    break
+                time.sleep(1)
     
         # ---------- sync after rank0  ----------
         if dist.is_initialized():

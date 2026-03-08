@@ -511,6 +511,12 @@ def main(cfg) -> None:
 
     # execute training preparation
     trainer.prepare_training()
+    logger.info("Warming up CUDA kernels...")
+    with torch.no_grad():
+        dummy = torch.zeros(1, 3, 448, 448, device=accelerator.device, dtype=torch.bfloat16)
+        _ = vla.internvl_interface.model.extract_feature(dummy)
+    accelerator.wait_for_everyone()
+    logger.info("Warmup done.")
     # execute training
     trainer.train()
 
